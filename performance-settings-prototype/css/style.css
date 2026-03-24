@@ -1,0 +1,779 @@
+/* ========== CSS Reset & Variables ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #000000;
+    --bg-card: #1C1C1E;
+    --bg-card-alt: #2C2C2E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #98989F;
+    --text-module-title: #98989F;
+    --accent-blue: #007AFF;
+    --accent-blue-light: #64B5F6;
+    --toggle-off: #3A3A3C;
+    --toggle-on: #007AFF;
+    --radius-card: 16px;
+    --radius-btn: 10px;
+    --radius-popup: 16px;
+    --spacing-md: 16px;
+    --spacing-lg: 20px;
+    --spacing-xl: 24px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ========== App Container (Phone Portrait) ========== */
+.app {
+    max-width: 430px;
+    min-width: 375px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    position: relative;
+}
+
+/* ========== Page Management ========== */
+.page {
+    display: none;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+}
+
+.page.active {
+    display: block;
+}
+
+/* ========== Header ========== */
+.header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: var(--bg-primary);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 28px;
+    cursor: pointer;
+    padding: 4px 12px 4px 0;
+    line-height: 1;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* ========== Content ========== */
+.content {
+    padding: 8px 16px 32px;
+}
+
+/* ========== Module ========== */
+.module {
+    margin-bottom: 24px;
+}
+
+.module-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-module-title);
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+/* ========== Card ========== */
+.card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-card);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+}
+
+.card.clickable {
+    cursor: pointer;
+}
+
+.card.clickable:active {
+    opacity: 0.8;
+}
+
+.card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-left {
+    flex: 1;
+    padding-right: 12px;
+}
+
+.card-left.full-width {
+    padding-right: 0;
+}
+
+.card-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.switch-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.card-desc.long-desc {
+    line-height: 1.6;
+}
+
+.status-badge {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: rgba(52, 199, 89, 0.15);
+    color: #34C759;
+    font-weight: 500;
+}
+
+.status-badge.expired {
+    background-color: rgba(255, 59, 48, 0.15);
+    color: #FF3B30;
+}
+
+.expiry-text {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    cursor: pointer;
+}
+
+/* ========== Action Button ========== */
+.action-btn {
+    background-color: var(--bg-card-alt);
+    color: var(--text-primary);
+    border: none;
+    padding: 8px 20px;
+    border-radius: var(--radius-btn);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.action-btn.primary {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+/* ========== Arrow ========== */
+.arrow {
+    font-size: 24px;
+    color: var(--text-secondary);
+    line-height: 1;
+}
+
+/* ========== Toggle Switch ========== */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 51px;
+    height: 31px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-switch .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--toggle-off);
+    transition: 0.3s;
+    border-radius: 31px;
+}
+
+.toggle-switch .slider:before {
+    position: absolute;
+    content: "";
+    height: 27px;
+    width: 27px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch input:checked + .slider {
+    background-color: var(--toggle-on);
+}
+
+.toggle-switch input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* ========== GPU Card Specific ========== */
+.gpu-card .card-title {
+    margin-bottom: 16px;
+}
+
+.gpu-card .card-content {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.gpu-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.preset-modes {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.preset-btn {
+    background-color: var(--bg-card-alt);
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    padding: 14px 0;
+    border-radius: 14px;
+    font-size: 15px;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.preset-btn.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ========== Radar Chart ========== */
+.radar-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 10px 0 0;
+    margin: 0 -16px;
+    width: calc(100% + 32px);
+}
+
+#radar-canvas {
+    width: 100%;
+    height: auto;
+}
+
+/* ========== Custom Settings ========== */
+.custom-settings {
+    margin-top: 10px;
+}
+
+.setting-item {
+    margin-bottom: 20px;
+}
+
+.setting-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.setting-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.setting-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+/* ========== Custom Slider ========== */
+.slider-container {
+    position: relative;
+    padding: 10px 0;
+}
+
+.custom-slider {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bg-card-alt);
+    border-radius: 3px;
+    outline: none;
+}
+
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.custom-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.slider-marks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 0 2px;
+}
+
+.slider-marks span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* ========== Radio Group ========== */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-card-alt);
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.radio-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.radio-label {
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.radio-option input:checked + .radio-label::after {
+    content: "✓";
+    position: absolute;
+    right: 16px;
+    color: var(--accent-blue);
+    font-weight: bold;
+}
+
+.radio-option:has(input:checked) {
+    background-color: rgba(93, 171, 255, 0.15);
+}
+
+/* ========== Tips ========== */
+.tips {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tips p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 4px;
+}
+
+.tips p:last-child {
+    margin-bottom: 0;
+}
+
+/* ========== Game Item ========== */
+.game-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.game-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--bg-card-alt);
+    border-radius: 8px;
+}
+
+/* ========== Empty State ========== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+}
+
+.empty-icon {
+    width: 80px;
+    height: 100px;
+    background-color: var(--bg-card);
+    margin-bottom: 16px;
+    border-radius: 8px;
+    opacity: 0.5;
+}
+
+.empty-text {
+    font-size: 15px;
+    color: var(--text-secondary);
+}
+
+/* ========== Xunyou H5 Page ========== */
+.xunyou-content {
+    padding-top: 20px;
+}
+
+.xunyou-tabs {
+    display: flex;
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 24px;
+}
+
+.xunyou-tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-radius: 8px;
+}
+
+.xunyou-tab.active {
+    background-color: var(--bg-card-alt);
+    color: var(--text-primary);
+}
+
+.xunyou-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.xunyou-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--bg-card);
+    border-radius: 12px;
+}
+
+.xunyou-feature span {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.xunyou-promo {
+    text-align: center;
+}
+
+.promo-banner {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.promo-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.promo-btn {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 14px 48px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ========== Overlay & Popup ========== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 200;
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--bg-card);
+    border-radius: var(--radius-popup);
+    width: 90%;
+    max-width: 340px;
+    z-index: 201;
+    overflow: hidden;
+}
+
+.popup-header {
+    padding: 20px 20px 12px;
+}
+
+.popup-title {
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.popup-content {
+    padding: 0 20px 20px;
+}
+
+.popup-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* ========== Checkbox ========== */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.checkbox-wrapper input {
+    position: absolute;
+    opacity: 0;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.checkbox-wrapper input:checked + .checkmark {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.checkbox-wrapper input:checked + .checkmark::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.checkbox-text a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+
+/* ========== Popup Actions ========== */
+.popup-actions {
+    display: flex;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.popup-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 14px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.popup-btn.cancel {
+    color: var(--text-secondary);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.popup-btn.confirm {
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+/* ========== Hidden Elements (for Old GT) ========== */
+.module.hidden,
+.card.hidden {
+    display: none !important;
+}
+
+/* ========== Debug Console ========== */
+.debug-console {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2147483647;
+}
+
+.debug-toggle {
+    width: 50px;
+    height: 50px;
+    background-color: var(--accent-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.4);
+    z-index: 2147483647;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.debug-toggle:active {
+    transform: scale(0.95);
+    opacity: 0.8;
+}
+
+.debug-panel {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    background-color: #1C1C1E;
+    border-radius: 12px;
+    padding: 16px;
+    width: 220px;
+    display: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.debug-panel.show {
+    display: block;
+}
+
+.debug-panel h4 {
+    color: var(--text-primary);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.debug-btn {
+    width: 100%;
+    background-color: var(--bg-card-alt);
+    color: var(--text-primary);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.debug-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.debug-status {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>性能设置</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- 主页面：性能设置 -->
+        <div id="main-page" class="page active">
+            <header class="header">
+                <button class="back-btn" id="main-back-btn">←</button>
+                <h1 class="page-title">性能设置</h1>
+            </header>
+
+            <main class="content">
+                <!-- 网络加速模块 -->
+                <section class="module">
+                    <h2 class="module-title">网络加速</h2>
+
+                    <!-- 迅游加速 -->
+                    <div class="card" id="xunyou-card">
+                        <div class="card-content">
+                            <div class="card-left">
+                                <div class="card-header">
+                                    <span class="card-title">迅游加速</span>
+                                    <span class="status-badge" id="xunyou-status-badge" style="display:none;"></span>
+                                </div>
+                                <p class="card-desc" id="xunyou-desc">由迅游加速提供支持，提高网络稳定性</p>
+                                <p class="expiry-text" id="xunyou-expiry" style="display:none;"></p>
+                            </div>
+                            <div class="card-right">
+                                <button class="action-btn" id="xunyou-action-btn">登录</button>
+                                <label class="toggle-switch" id="xunyou-toggle" style="display:none;">
+                                    <input type="checkbox" id="xunyou-switch">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WLAN网络优化 -->
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="card-left">
+                                <span class="card-title">WLAN网络优化</span>
+                                <p class="card-desc">降低WLAN延迟与抖动，搭配小米/红米路由器可启用专属加速，体验更稳定</p>
+                            </div>
+                            <div class="card-right">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="wlan-switch" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5G网络优化 -->
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="card-left">
+                                <span class="card-title">5G网络优化</span>
+                                <p class="card-desc">开启自动优选5G网络，降低游戏延迟、平衡续航功耗</p>
+                            </div>
+                            <div class="card-right">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="fiveg-switch" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 免打扰模块 -->
+                <section class="module" id="dnd-module">
+                    <h2 class="module-title">免打扰</h2>
+
+                    <!-- 来电接通自动免提 -->
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="card-left">
+                                <span class="card-title">来电接通自动免提</span>
+                                <p class="card-desc">接通后自动开启免提通话，无需跳转通话页面，游戏体验不中断</p>
+                            </div>
+                            <div class="card-right">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="handsfree-switch" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 来电不断网 -->
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="card-left full-width">
+                                <div class="switch-row">
+                                    <span class="card-title">来电不断网</span>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="no-interrupt-switch" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                                <p class="card-desc long-desc">任意SIM卡在特定5G网络服下，游戏中来电不会停用数据网络；如果双卡均未在5G网络服务下，非数据卡来电时将会自动拒接；该功能仅支持中国大陆运营商、5G-SA驻网。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 显示设置模块 -->
+                <section class="module">
+                    <h2 class="module-title">显示设置</h2>
+
+                    <!-- GPU设置 -->
+                    <div class="card gpu-card">
+                        <div class="card-content">
+                            <span class="card-title">GPU设置</span>
+
+                            <div class="gpu-layout">
+                                <!-- 预设模式 -->
+                                <div class="preset-modes">
+                                    <button class="preset-btn active" data-mode="default">默认</button>
+                                    <button class="preset-btn" data-mode="powersave">省电</button>
+                                    <button class="preset-btn" data-mode="balanced">均衡</button>
+                                    <button class="preset-btn" data-mode="high">高画质</button>
+                                    <button class="preset-btn" data-mode="custom">自定义</button>
+                                </div>
+
+                                <!-- 雷达图 -->
+                                <div class="radar-container" id="radar-container">
+                                    <canvas id="radar-canvas" width="500" height="400"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- 提示 -->
+                            <div class="tips" id="gpu-tips">
+                                <p>提示：</p>
+                                <p>1.当前设置仅作用于当前应用,若应用正在后台运行则需要重启应用后生效。</p>
+                                <p>2.低参数值可降低功耗,但对画质有一定影响。</p>
+                            </div>
+
+                            <!-- 自定义设置 -->
+                            <div class="custom-settings" id="custom-settings" style="display:none;">
+                                <!-- 帧率 -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">帧率</span>
+                                    </div>
+                                    <p class="setting-desc">限制游戏最高帧率，平衡流畅度与功耗</p>
+                                    <div class="slider-container">
+                                        <input type="range" class="custom-slider" id="fps-slider" min="0" max="4" value="3">
+                                        <div class="slider-marks">
+                                            <span>30</span>
+                                            <span>60</span>
+                                            <span>90</span>
+                                            <span>120</span>
+                                            <span>默认</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 分辨率 -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">分辨率</span>
+                                    </div>
+                                    <p class="setting-desc">默认沿用游戏当前分辨率，部分游戏不支持调节</p>
+                                    <div class="radio-group">
+                                        <label class="radio-option">
+                                            <input type="radio" name="resolution" value="smooth">
+                                            <span class="radio-label">流畅</span>
+                                        </label>
+                                        <label class="radio-option">
+                                            <input type="radio" name="resolution" value="default" checked>
+                                            <span class="radio-label">默认</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- 多次采样抗锯齿 -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">多次采样抗锯齿（MSAA）</span>
+                                    </div>
+                                    <p class="setting-desc">设置最大采样数，平衡画质锯齿与性能</p>
+                                    <div class="slider-container">
+                                        <input type="range" class="custom-slider" id="msaa-slider" min="0" max="3" value="2">
+                                        <div class="slider-marks">
+                                            <span>关闭</span>
+                                            <span>2x</span>
+                                            <span>4x</span>
+                                            <span>8x</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 各向异性过滤 -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">各向异性过滤</span>
+                                    </div>
+                                    <p class="setting-desc">设置过滤级别，优化纹理清晰度与性能</p>
+                                    <div class="slider-container">
+                                        <input type="range" class="custom-slider" id="af-slider" min="0" max="4" value="2">
+                                        <div class="slider-marks">
+                                            <span>1x</span>
+                                            <span>2x</span>
+                                            <span>4x</span>
+                                            <span>8x</span>
+                                            <span>16x</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 纹理过滤质量 -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">纹理过滤质量</span>
+                                    </div>
+                                    <p class="setting-desc">选择过滤模式，平衡纹理清晰度与性能</p>
+                                    <div class="slider-container">
+                                        <input type="range" class="custom-slider" id="texture-slider" min="0" max="2" value="1">
+                                        <div class="slider-marks">
+                                            <span>低</span>
+                                            <span>中</span>
+                                            <span>高</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mipmap LOD -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">Mipmap LOD</span>
+                                    </div>
+                                    <p class="setting-desc">优化远距离纹理模糊，提升画面清晰度</p>
+                                    <div class="slider-container">
+                                        <input type="range" class="custom-slider" id="mipmap-slider" min="0" max="2" value="1">
+                                        <div class="slider-marks">
+                                            <span>-2</span>
+                                            <span>0</span>
+                                            <span>+2</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 图形参数优化 -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">图形参数优化</span>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="gfx-opt-switch" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <p class="setting-desc">优化驱动参数验证，提升性能、降低功耗；部分应用可能因依赖验证层出现未定义行为</p>
+                                </div>
+
+                                <!-- 多渲染线程 -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">多渲染线程</span>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="multi-thread-switch" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <p class="setting-desc">开启多线程渲染，优化游戏运行效能</p>
+                                </div>
+
+                                <!-- VRS -->
+                                <div class="setting-item">
+                                    <div class="setting-header">
+                                        <span class="setting-name">VRS（可变帧率着色）</span>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" id="vrs-switch">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <p class="setting-desc">合理分配硬件资源，在保障画质的前提下提升性能</p>
+                                </div>
+                            </div>
+
+                            <!-- 提示文案 -->
+                            <div class="tips">
+                                <p><strong>提示：</strong></p>
+                                <p>1.当前设置仅作用于当前应用,若应用正在后台运行则需要重启应用后生效。</p>
+                                <p>2.低参数值可降低功耗,但对画质有一定影响。</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 其他设置模块 -->
+                <section class="module" id="other-module">
+                    <h2 class="module-title">其他设置</h2>
+
+                    <!-- 资源包预下载 -->
+                    <div class="card clickable" id="download-card">
+                        <div class="card-content">
+                            <div class="card-left">
+                                <span class="card-title">资源包预下载管理</span>
+                                <p class="card-desc">在空闲时段自动下载游戏资源</p>
+                            </div>
+                            <div class="card-right">
+                                <span class="arrow">›</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- 资源包预下载二级页面 -->
+        <div id="download-page" class="page">
+            <header class="header">
+                <button class="back-btn" id="download-back-btn">←</button>
+                <h1 class="page-title">资源包预下载</h1>
+            </header>
+
+            <main class="content">
+                <!-- 游戏列表 -->
+                <div id="game-list-container">
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="card-left game-item">
+                                <div class="game-icon"></div>
+                                <span class="card-title">王者荣耀</span>
+                            </div>
+                            <div class="card-right">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="game-switch" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="card-left game-item">
+                                <div class="game-icon"></div>
+                                <span class="card-title">第五人格</span>
+                            </div>
+                            <div class="card-right">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="game-switch" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="card-left game-item">
+                                <div class="game-icon"></div>
+                                <span class="card-title">超自然行动组组组组组...</span>
+                            </div>
+                            <div class="card-right">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="game-switch">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 空状态 -->
+                <div id="empty-state" style="display:none;">
+                    <div class="empty-state">
+                        <div class="empty-icon"></div>
+                        <p class="empty-text">当前没有游戏应用</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 迅游H5页面 -->
+        <div id="xunyou-page" class="page">
+            <header class="header">
+                <button class="back-btn" id="xunyou-back-btn">←</button>
+                <h1 class="page-title">迅游服务</h1>
+            </header>
+
+            <main class="content xunyou-content">
+                <div class="xunyou-tabs">
+                    <div class="xunyou-tab active">网络加速权益</div>
+                    <div class="xunyou-tab">热门游戏支持</div>
+                    <div class="xunyou-tab">加速服务已开启</div>
+                </div>
+
+                <div class="xunyou-features">
+                    <div class="xunyou-feature">
+                        <div class="feature-icon"></div>
+                        <span>流量加速</span>
+                    </div>
+                    <div class="xunyou-feature">
+                        <div class="feature-icon"></div>
+                        <span>WiFi优化</span>
+                    </div>
+                    <div class="xunyou-feature">
+                        <div class="feature-icon"></div>
+                        <span>4G专线通道</span>
+                    </div>
+                    <div class="xunyou-feature">
+                        <div class="feature-icon"></div>
+                        <span>VIP专线保障</span>
+                    </div>
+                    <div class="xunyou-feature">
+                        <div class="feature-icon"></div>
+                        <span>开启免打扰设置</span>
+                    </div>
+                    <div class="xunyou-feature">
+                        <div class="feature-icon"></div>
+                        <span>专属客服</span>
+                    </div>
+                </div>
+
+                <div class="xunyou-promo">
+                    <div class="promo-banner">
+                        <span class="promo-text">季卡限时 3.2折</span>
+                    </div>
+                    <button class="promo-btn">立即开通</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- 弹窗遮罩 -->
+        <div class="overlay" id="overlay" style="display:none;"></div>
+
+        <!-- 首次CTA弹窗 -->
+        <div class="popup" id="first-cta-popup" style="display:none;">
+            <div class="popup-header">
+                <h3 class="popup-title">即将跳转迅游网络加速服务</h3>
+            </div>
+            <div class="popup-content">
+                <p class="popup-text">感谢您一直以来的信任！迅游手游加速器将会收集您的小米账号ID用于记录加速服务会员时长，以为您提供更好的游戏网络体验。</p>
+                <label class="checkbox-wrapper">
+                    <input type="checkbox" id="privacy-checkbox">
+                    <span class="checkmark"></span>
+                    <span class="checkbox-text">同意迅游手游加速器 隐私政策</span>
+                </label>
+            </div>
+            <div class="popup-actions">
+                <button class="popup-btn cancel" id="first-cta-cancel">取消</button>
+                <button class="popup-btn confirm" id="first-cta-confirm">确定</button>
+            </div>
+        </div>
+
+        <!-- 二次引导弹窗 -->
+        <div class="popup" id="second-cta-popup" style="display:none;">
+            <div class="popup-header">
+                <h3 class="popup-title">请先阅读并同意协议</h3>
+            </div>
+            <div class="popup-content">
+                <p class="popup-text">已阅读并同意迅游加速器 隐私政策</p>
+            </div>
+            <div class="popup-actions">
+                <button class="popup-btn cancel" id="second-cta-cancel">取消</button>
+                <button class="popup-btn confirm" id="second-cta-confirm">同意</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 调试控制台 -->
+    <div class="debug-console" id="debug-console">
+        <div class="debug-toggle" id="debug-toggle">⚙️</div>
+        <div class="debug-panel" id="debug-panel">
+            <h4>调试控制台</h4>
+            <button class="debug-btn" id="reset-state-btn">重置到初始状态</button>
+            <button class="debug-btn" id="toggle-oldgt-btn">切换老版GT模式</button>
+            <button class="debug-btn" id="toggle-fallback-btn">降级下载为兜底页</button>
+            <div class="debug-status" id="debug-status"></div>
+        </div>
+    </div>
+
+    <script src="js/state.js"></script>
+    <script src="js/utils/radar.js"></script>
+    <script src="js/utils/popup.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/modules/network.js"></script>
+    <script src="js/modules/dnd.js"></script>
+    <script src="js/modules/gpu.js"></script>
+    <script src="js/modules/download.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
